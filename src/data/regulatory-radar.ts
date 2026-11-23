@@ -53,7 +53,7 @@ export type RadarIssue = {
   items: RadarItem[];
 };
 
-/** 分级显示配置（列表/详情共用） */
+/** 分级显示配置（列表/详情共用；配色参照 PDF 原稿 🔴🟠🟡🟢 四级） */
 export const RADAR_LEVELS: Record<
   RadarLevel,
   { label: string; zh: string; ring: string; chip: string; dot: string }
@@ -62,29 +62,29 @@ export const RADAR_LEVELS: Record<
     label: "硬性截止",
     zh: "最高优先级 · 硬性截止日期",
     ring: "ring-red-200",
-    chip: "bg-red-50 text-red-700 ring-red-200",
+    chip: "bg-red-100 text-red-700 ring-red-300",
     dot: "bg-red-500",
   },
   fine: {
     label: "罚款风险",
     zh: "高优先级 · 罚款风险 / 需主动自查",
-    ring: "ring-amber-200",
-    chip: "bg-amber-50 text-amber-700 ring-amber-200",
-    dot: "bg-amber-500",
+    ring: "ring-orange-200",
+    chip: "bg-orange-100 text-orange-700 ring-orange-300",
+    dot: "bg-orange-500",
   },
   remediation: {
     label: "整改事项",
     zh: "中优先级 · 需纳入合规安排",
     ring: "ring-yellow-200",
-    chip: "bg-yellow-50 text-yellow-700 ring-yellow-200",
+    chip: "bg-yellow-100 text-yellow-700 ring-yellow-300",
     dot: "bg-yellow-500",
   },
   background: {
     label: "背景信息",
     zh: "背景信息 · 了解即可",
-    ring: "ring-slate-200",
-    chip: "bg-slate-100 text-slate-600 ring-slate-200",
-    dot: "bg-slate-400",
+    ring: "ring-emerald-200",
+    chip: "bg-emerald-100 text-emerald-700 ring-emerald-300",
+    dot: "bg-emerald-500",
   },
 };
 
