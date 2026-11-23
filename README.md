@@ -5,7 +5,7 @@
 - **课程体系（19 门）**：必修八讲 `01`–`08` + 第 `09` 讲全真模拟（考试入口，非内容课程）+ 选修 `E01`–`E11`
   - 必修：01 一只境外基金如何运转 / 02 基金结构全景 / 03 AML 与投资者尽调 / 04 AML Foundations / 05 FATCA 与 CRS / 06 AML Technology & Monitoring / 07 Cayman 基金核心框架 / 08 BVI 基金与管理人
 - **知识资产**：术语库 **170** 条（8 分类）· 实务案例 **29** 篇（13 篇正文已导入）· 实务工具包 **5** 份 · 课程内 Checklist **111** / Common Mistakes **63** / Documents To Check **81** / Escalation Triggers **66**
-- **检索**：`/search` 单一入口，9 个范围（全部 · 术语 · 案例 · 课程 · 实务工具包 · 开曼法规 · SOP 依据 · 邮件模板 · Checklist），支持深链 `?q=` / `?scope=`
+- **检索**：`/search` 单一入口，10 个范围（全部 · 术语 · 案例 · 课程 · 实务工具包 · 开曼法规 · 监管动态 · SOP 依据 · 邮件模板 · Checklist），支持深链 `?q=` / `?scope=`
 - **本地数据**：学习进度、收藏、笔记、高亮、考试记录仅存于浏览器（localStorage），支持导入 / 导出备份
 - **首页定位**：学习驾驶舱 —— 只回答「学到哪了 / 接下来学什么 / 最近在学什么」，其余功能一律走左侧导航（见 `docs/IA-PRINCIPLES.md`）
 
@@ -63,7 +63,8 @@ src/
 │  ├─ cases/                   # 案例库目录 + 案例详情 [id]
 │  ├─ glossary/                # 术语库列表（双页签）+ 术语详情 [id]
 │  ├─ cayman-laws/             # 开曼法规沿革（时间轴）+ 核心法规中英对照详情 [id]
-│  ├─ search/                  # 全站检索（9 范围）
+│  ├─ regulatory-radar/        # 监管动态（Regulatory 15/15 月度清单）+ 刊期详情 [slug]
+│  ├─ search/                  # 全站检索（10 范围）
 │  ├─ toolkit/                 # 实务工具包 + 详情 [id]
 │  ├─ cams-exam/               # 第 09 讲 CAMS 全真模拟考试
 │  ├─ backlog/                 # 案例工坊（案例种子录入）
@@ -95,6 +96,7 @@ docs/                          # 规范与文档（见「文档索引」）
 | 实务工具包 | `src/data/aml-toolkit.ts` | 5 份（`checklist` / `sop` / `comparison`） |
 | 开曼法规沿革 | `src/data/cayman-law-timeline.ts`（Law）、`cayman-guidance-timeline.ts`（Guidance） | 左右错落时间轴，含监管要点 / 实务影响 / 官方 PDF 直链 |
 | 开曼核心法规中英对照 | `src/data/cayman-law-details.ts` | 4 部核心法规条款级中英对照；`relatedTerms` / 条款 `terms` 关联术语库 id，与术语详情页双向互链 |
+| 监管动态（Regulatory Radar） | `src/data/regulatory-radar.ts` | Maples「Regulatory 15/15」月度清单，四级重要度 + 关键日期速查；`terms`/`laws` 关联术语库与法规，反向互链 |
 | CAMS 题库与口径 | `src/types/cams.ts`、`src/data/cams/` | 四域权重 30/20/30/20；120 题 / 210 分钟 / 及格线 75 |
 | 展示编号 | `src/lib/lesson-number.ts` | 由 `orderedLessons` **下标派生**，无映射表 |
 | 版本号与品牌 | `src/lib/site-config.ts` | 升级版本只改此文件 |

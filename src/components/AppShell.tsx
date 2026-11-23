@@ -57,6 +57,7 @@ const NAV: NavItem[] = [
       { href: "/glossary", label: "术语库" },
       { href: "/toolkit", label: "实务工具包" },
       { href: "/cayman-laws", label: "开曼法规沿革" },
+      { href: "/regulatory-radar", label: "监管动态" },
     ],
   },
   { href: "/backlog", label: "案例工坊", icon: "workshop" },

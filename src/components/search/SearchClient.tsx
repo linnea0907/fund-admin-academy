@@ -139,6 +139,23 @@ export interface SearchCaymanLaw {
   text: string;
 }
 
+/** 监管动态（Regulatory Radar 月度清单）检索条目（V1.21.7） */
+export interface SearchRadar {
+  id: string;
+  /** 刊期 slug（/regulatory-radar/[slug]） */
+  issueSlug: string;
+  /** 重要程度（deadline / fine / remediation / background） */
+  level: string;
+  levelLabel: string;
+  title: string;
+  /** 截止 / 生效日期 */
+  deadline?: string;
+  /** 团队强相关 */
+  teamRelevant: boolean;
+  /** 检索用长文本 */
+  text: string;
+}
+
 export interface SearchCounts {
   terms: number;
   termsBuiltin: number;
@@ -153,6 +170,7 @@ export interface SearchCounts {
   checklists: number;
   toolkits: number;
   caymanLaws: number;
+  radarItems: number;
 }
 
 interface SearchData {
@@ -165,6 +183,7 @@ interface SearchData {
   checklists: SearchChecklist[];
   toolkits: SearchToolkit[];
   caymanLaws: SearchCaymanLaw[];
+  radarItems: SearchRadar[];
   counts: SearchCounts;
 }
 
@@ -184,7 +203,7 @@ interface TermHit {
   fields: string[];
 }
 
-/** 检索范围（Terms / Cases / Courses / 实务工具包 为一级；Knowledge Notes 三类为二级；开曼法规 V1.21.0） */
+/** 检索范围（Terms / Cases / Courses / 实务工具包 为一级；Knowledge Notes 三类为二级；开曼法规 V1.21.0；监管动态 V1.21.7） */
 type Scope =
   | "all"
   | "term"
@@ -194,7 +213,8 @@ type Scope =
   | "sop"
   | "template"
   | "checklist"
-  | "cayman";
+  | "cayman"
+  | "radar";
 
 const SCOPES: { key: Scope; label: string }[] = [
   { key: "all", label: "全部" },
@@ -203,6 +223,7 @@ const SCOPES: { key: Scope; label: string }[] = [
   { key: "course", label: "Courses 课程" },
   { key: "toolkit", label: "实务工具包" },
   { key: "cayman", label: "开曼法规" },
+  { key: "radar", label: "监管动态" },
   { key: "sop", label: "SOP 依据" },
   { key: "template", label: "邮件模板" },
   { key: "checklist", label: "Checklist" },
@@ -327,6 +348,11 @@ export default function SearchClient({ data }: { data: SearchData }) {
       [c.title, c.name, c.text].join("\n").toLowerCase().includes(lower)
     );
 
+    // 监管动态（Regulatory Radar 月度清单；标题 / 等级 / 截止日 / 要点）
+    const radarHits = data.radarItems.filter((r) =>
+      [r.title, r.levelLabel, r.deadline ?? "", r.text].join("\n").toLowerCase().includes(lower)
+    );
+
     const total =
       termHits.length +
       derivedCases.length +
@@ -336,6 +362,7 @@ export default function SearchClient({ data }: { data: SearchData }) {
       caseHits.length +
       toolkitHits.length +
       caymanHits.length +
+      radarHits.length +
       sopHits.length +
       templateHits.length +
       checklistHits.length;
@@ -349,6 +376,7 @@ export default function SearchClient({ data }: { data: SearchData }) {
       caseHits,
       toolkitHits,
       caymanHits,
+      radarHits,
       sopHits,
       templateHits,
       checklistHits,
@@ -525,6 +553,14 @@ export default function SearchClient({ data }: { data: SearchData }) {
               meta={`${data.counts.caymanLaws} 项法规与指引 · 4 部核心中英对照`}
             />
             <DirCard
+              href="/regulatory-radar"
+              badge="Radar"
+              badgeCls="bg-orange-100 text-orange-700"
+              title="监管动态"
+              desc="Regulatory 15/15 月度清单：硬性截止 · 罚款风险 · 整改 · 背景，含关键日期速查"
+              meta={`${data.counts.radarItems} 条动态 · 团队强相关高亮`}
+            />
+            <DirCard
               href="/toolkit"
               badge="Toolkit"
               badgeCls="bg-emerald-100 text-emerald-700"
@@ -567,6 +603,7 @@ export default function SearchClient({ data }: { data: SearchData }) {
               <Cat chip="Terms 术语" note={`${data.counts.terms} 条 · 悬停速览 · 点击展开释义`} href="/glossary" />
               <Cat chip="实务工具包" note={`${data.counts.toolkits} 个工具 · 清单 / SOP / 对比`} href="/toolkit" />
               <Cat chip="开曼法规" note={`${data.counts.caymanLaws} 项 Law / Guidance · 核心法规中英对照`} href="/cayman-laws" />
+              <Cat chip="监管动态" note={`${data.counts.radarItems} 条月度监管情报 · 关键日期速查`} href="/regulatory-radar" />
               <Cat chip="Knowledge Notes 知识卡片" note="SOP 依据 / Checklist / 邮件模板，可在上方直接检索" />
               <Cat chip="Cases 案例" note={`${data.counts.cases} 个 Fund Admin 实务案例`} href="/cases" />
               <Cat chip="Courses 课程" note={`${data.counts.lessonsTotal} 讲课程与模块`} href="/courses" />
@@ -604,7 +641,8 @@ export default function SearchClient({ data }: { data: SearchData }) {
                 找到 {hits.total} 项结果（Terms {hits.termHits.length} · 术语派生{" "}
                 {hits.derivedCases.length + hits.derivedCourses.length} · Cases {hits.caseHits.length}{" "}
                 · Courses {hits.lessonHits.length + hits.moduleHits.length} · 实务工具包{" "}
-                {hits.toolkitHits.length} · 开曼法规 {hits.caymanHits.length} · SOP {hits.sopHits.length}{" "}
+                {hits.toolkitHits.length} · 开曼法规 {hits.caymanHits.length} · 监管动态{" "}
+                {hits.radarHits.length} · SOP {hits.sopHits.length}{" "}
                 · 模板{" "}
                 {hits.templateHits.length} · Checklist {hits.checklistHits.length}），关键词「
                 <span className="font-semibold text-[#0e2a5e]">{keyword}</span>」
@@ -984,6 +1022,68 @@ export default function SearchClient({ data }: { data: SearchData }) {
                 查看完整沿革与现行法规速览，前往{" "}
                 <Link href="/cayman-laws" className="font-semibold text-[#0e2a5e] hover:underline">
                   开曼法规沿革
+                </Link>
+              </p>
+            </section>
+          )}
+
+          {/* ===== 监管动态（Regulatory Radar 月度清单，V1.21.7） ===== */}
+          {show("radar") && hits.radarHits.length > 0 && (
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="flex flex-wrap items-center gap-2 text-sm font-bold text-slate-800">
+                监管动态（{hits.radarHits.length}）
+                <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-semibold text-orange-700">
+                  Regulatory Radar · 月度清单
+                </span>
+              </h2>
+              <ul className="mt-3 space-y-2">
+                {hits.radarHits.slice(0, 30).map((r) => {
+                  const levelCls: Record<string, string> = {
+                    deadline: "bg-red-50 text-red-700 ring-red-200",
+                    fine: "bg-amber-50 text-amber-700 ring-amber-200",
+                    remediation: "bg-yellow-50 text-yellow-700 ring-yellow-200",
+                    background: "bg-slate-100 text-slate-500 ring-slate-200",
+                  };
+                  return (
+                    <li key={r.id}>
+                      <Link
+                        href={`/regulatory-radar/${r.issueSlug}`}
+                        className="group flex items-start gap-3 rounded-xl border border-slate-100 px-3 py-3 transition hover:border-orange-200 hover:bg-orange-50/40"
+                      >
+                        <span
+                          className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ring-1 ${levelCls[r.level] ?? "bg-slate-100 text-slate-500 ring-slate-200"}`}
+                        >
+                          {r.levelLabel}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex flex-wrap items-center gap-1.5">
+                            <span className="block text-sm font-semibold text-slate-700 group-hover:text-[#0e2a5e]">
+                              <Highlight text={r.title} keyword={kw} />
+                            </span>
+                            {r.teamRelevant && (
+                              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">
+                                团队强相关
+                              </span>
+                            )}
+                          </span>
+                          {r.deadline && (
+                            <span className="mt-0.5 block text-xs text-slate-400">
+                              截止 / 生效：{r.deadline}
+                            </span>
+                          )}
+                        </span>
+                        <span className="mt-0.5 shrink-0 text-xs font-semibold text-[#0e2a5e]/60">
+                          查看 →
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-400">
+                查看完整月度清单与关键日期速查，前往{" "}
+                <Link href="/regulatory-radar" className="font-semibold text-[#0e2a5e] hover:underline">
+                  监管动态
                 </Link>
               </p>
             </section>

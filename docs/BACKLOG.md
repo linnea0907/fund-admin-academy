@@ -10,6 +10,27 @@
 
 ---
 
+## V1.21.7 已交付（来源：监管动态 Regulatory Radar 板块）
+
+> 登记时间：2026-11-23
+
+**目标**：将 Maples「Regulatory 15/15」月度监管清单（2026.11 期）作为结构化数据落地为独立「监管动态」板块，与「开曼法规沿革」分开，并与术语库 / 法规双向关联。
+
+**新增了什么 / 删除了什么 / 为什么不能只删除而必须新增**：
+- **新增**：`src/data/regulatory-radar.ts` 数据层（RadarIssue/RadarItem 类型 + 本期 10 条动态）、`/regulatory-radar` 列表页 + `/regulatory-radar/[slug]` 详情页、检索 `radar` scope + 目录卡第 7 张「监管动态」、术语/法规详情页「相关监管动态」反向展示。
+- **删除**：无。
+- **为什么必须新增**：月度监管情报（时效提醒 + 截止日期）与「法规沿革」（静态法条演变）属不同维度，无法塞进现有法规板块而不破坏 Law/Guidance 分层；且这是**每月一期**的持续内容，需要独立数据层与归档结构。
+
+**交付内容**：
+1. 数据层：四级重要度（deadline/fine/remediation/background）+ deadline/consequence/teamRelevant/terms/laws 字段；本期 10 条全录（PPoC、ES 申报、董事注销、BOTA 罚款、CIMA 桌面审查、AML/制裁规则、AML Live 停运、终止实体、罚款加减因素、CIMA 后续预告）。
+2. 详情页：关键日期速查表 + 按四级分组 + 团队强相关暖黄高亮 + 术语(TermLink)/法规双关联。
+3. 反向关联：`getRadarByTerm` / `getRadarByLaw` → 术语详情页、法规详情页均显示「相关监管动态」。
+4. 检索接入：`radar` scope + 结果渲染 + 统计文案 + 目录卡/长期结构 Cat 条目。
+
+**校验**：tsc 通过；eslint 通过；check-glossary 通过（0 断链）；dev 渲染验证——列表/详情/检索三页 200，四级分组、关键日期表、团队强相关、法规/术语反向关联均正确输出。
+
+---
+
 ## V1.21.6 已交付（来源：AML 合规计划规则 2026 简化版 / 完整对照版双版本）
 
 > 登记时间：2026-11-19

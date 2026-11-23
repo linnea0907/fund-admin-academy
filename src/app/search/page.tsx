@@ -14,12 +14,14 @@ import SearchClient, {
   type SearchTermRelations,
   type SearchToolkit,
   type SearchCaymanLaw,
+  type SearchRadar,
 } from "@/components/search/SearchClient";
 import { AML_TOOLKIT } from "@/data/aml-toolkit";
 import { getToolkitCategory, getToolkitKind } from "@/types/aml-toolkit";
 import { CAYMAN_LAW_TIMELINE } from "@/data/cayman-law-timeline";
 import { CAYMAN_GUIDANCE_TIMELINE } from "@/data/cayman-guidance-timeline";
 import { CAYMAN_LAW_DETAILS } from "@/data/cayman-law-details";
+import { REGULATORY_RADAR, RADAR_LEVELS } from "@/data/regulatory-radar";
 
 export const metadata: Metadata = {
   title: "知识检索",
@@ -152,6 +154,20 @@ export default function SearchPage() {
     })),
   ];
 
+  // 监管动态（Regulatory Radar 月度清单）→ 纳入「监管动态」检索范围
+  const radarItems: SearchRadar[] = REGULATORY_RADAR.flatMap((issue) =>
+    issue.items.map((item) => ({
+      id: item.id,
+      issueSlug: issue.slug,
+      level: item.level,
+      levelLabel: RADAR_LEVELS[item.level].label,
+      title: item.title,
+      deadline: item.deadline,
+      teamRelevant: Boolean(item.teamRelevant),
+      text: [item.title, item.deadline ?? "", item.consequence ?? "", ...item.points].join("\n"),
+    }))
+  );
+
   return (
     <SearchClient
       data={{
@@ -164,6 +180,7 @@ export default function SearchPage() {
         checklists,
         toolkits,
         caymanLaws,
+        radarItems,
         counts: {
           terms: GLOSSARY_TERMS.length,
           termsBuiltin: GLOSSARY_BUILTIN_COUNT,
@@ -180,6 +197,7 @@ export default function SearchPage() {
           checklists: checklists.length,
           toolkits: toolkits.length,
           caymanLaws: caymanLaws.length,
+          radarItems: radarItems.length,
         },
       }}
     />

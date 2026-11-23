@@ -11,6 +11,7 @@ import {
 } from "@/lib/glossary";
 import { getTermRelations } from "@/lib/glossary-usage";
 import { getLawsByTerm } from "@/data/cayman-law-details";
+import { getRadarByTerm, RADAR_LEVELS } from "@/data/regulatory-radar";
 import { displayBadge } from "@/lib/lesson-number";
 import TermFavoriteButton from "@/components/favorites/TermFavoriteButton";
 import TermViewTracker from "@/components/glossary/TermViewTracker";
@@ -55,6 +56,7 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
   const level = getTermLevel(term.level);
   const relations = getTermRelations(id);
   const relatedLaws = getLawsByTerm(id);
+  const relatedRadar = getRadarByTerm(id);
   const isIsolated = relations.lessons.length === 0 && relations.cases.length === 0;
   const idx = GLOSSARY_TERMS.findIndex((t) => t.id === id);
   const prevT = idx > 0 ? GLOSSARY_TERMS[idx - 1] : null;
@@ -280,6 +282,43 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
                     </Link>
                   </li>
                 ))}
+              </ul>
+            </section>
+          )}
+
+          {relatedRadar.length > 0 && (
+            <section className="rounded-2xl border border-orange-200 bg-orange-50/50 p-5">
+              <h2 className="flex items-center gap-2 text-sm font-bold text-orange-800">
+                相关监管动态
+                <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-semibold text-orange-700">
+                  {relatedRadar.length}
+                </span>
+              </h2>
+              <ul className="mt-3 space-y-2">
+                {relatedRadar.map(({ issue, item }) => {
+                  const cfg = RADAR_LEVELS[item.level];
+                  return (
+                    <li key={item.id}>
+                      <Link
+                        href={`/regulatory-radar/${issue.slug}`}
+                        className="block rounded-xl border border-orange-100 bg-white px-3 py-2.5 transition hover:border-orange-300 hover:bg-orange-50/40"
+                      >
+                        <span className="flex items-center gap-2">
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-1.5 py-px text-[10px] font-bold ring-1 ${cfg.chip}`}
+                          >
+                            <span className={`h-1.5 w-1.5 rounded-full ${cfg.dot}`} />
+                            {cfg.label}
+                          </span>
+                          <span className="truncate text-sm font-semibold text-slate-700">{item.title}</span>
+                        </span>
+                        <span className="mt-1 block text-[11px] text-slate-400">
+                          {issue.title}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )}
