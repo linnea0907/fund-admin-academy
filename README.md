@@ -2,7 +2,7 @@
 
 面向基金行政管理从业者的独立学习站点。将原 SharePoint 单页版《境外私募基金学习中心》重构为可长期维护的 Next.js 应用，现覆盖课程、术语库、案例库、实务工具包与 CAMS 认证支持。
 
-- **课程体系（19 门）**：必修八讲 `01`–`08` + 第 `09` 讲全真模拟（考试入口，非内容课程）+ 选修 `E01`–`E11`
+- **课程体系（20 门）**：必修八讲 `01`–`08` + 第 `09` 讲全真模拟（考试入口，非内容课程）+ 选修 `E01`–`E12`
   - 必修：01 一只境外基金如何运转 / 02 基金结构全景 / 03 AML 与投资者尽调 / 04 AML Foundations / 05 FATCA 与 CRS / 06 AML Technology & Monitoring / 07 Cayman 基金核心框架 / 08 BVI 基金与管理人
 - **知识资产**：术语库 **170** 条（8 分类）· 实务案例 **29** 篇（13 篇正文已导入）· 实务工具包 **5** 份 · 课程内 Checklist **111** / Common Mistakes **63** / Documents To Check **81** / Escalation Triggers **66**
 - **检索**：`/search` 单一入口，10 个范围（全部 · 术语 · 案例 · 课程 · 实务工具包 · 开曼法规 · 监管动态 · SOP 依据 · 邮件模板 · Checklist），支持深链 `?q=` / `?scope=`
@@ -90,7 +90,7 @@ docs/                          # 规范与文档（见「文档索引」）
 | 内容 | 数据源 | 说明 |
 | --- | --- | --- |
 | 必修课程 | `src/data/lessons.ts`（6 讲）、`src/data/lessons-cams.ts`（CAMS 2 讲） | 每讲为 `Lesson` 对象（`goal` / `modules` / `risks` / `mindmap` / `quiz` / 实务四类清单） |
-| 选修课程 | `src/data/electives-a·b·c.ts` | 共 11 门，`E` 前缀 id |
+| 选修课程 | `src/data/electives-a·b·c.ts` | 共 12 门，`E` 前缀 id |
 | 术语库 | `src/data/glossary/*.ts`（8 分类各一文件） | **18 字段**；`term` / `aliases` 参与正文标注与检索；可选批量导入通道 `content/glossary/imported.json`（当前 0 条，全部为手写数据） |
 | 案例库 | `content/cases/Case-*.md` | frontmatter 7 字段 + 正文 10 个中文小节；规范见 `docs/CASE-LIBRARY-SPEC.md` |
 | 实务工具包 | `src/data/aml-toolkit.ts` | 5 份（`checklist` / `sop` / `comparison`） |

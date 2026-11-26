@@ -1,5 +1,28 @@
 # Fund Admin Academy · Backlog（待排期需求池）
 
+## V1.21.8 已交付（来源：BVI 董事高风险开户决策培训笔记 → 选修课 E12）
+
+> 登记时间：2026-11-23
+
+**目标**：将 `20261103_090123_要点笔记.md`（BVI 董事高风险开户决策培训笔记）提炼为新增选修课 **E12「董事高风险开户决策」**，并对笔记内容做正确性核查。
+
+**新增了什么 / 删除了什么 / 为什么不能只删除而必须新增**：
+- **新增**：`src/data/electives-c.ts` 末尾 E12 数据（id `E12`、slug `e12-high-risk-onboarding`，7 模块 + 4 道 quiz + mindmap/checklist/risks/commonMistakes/documentsToCheck/escalationTriggers/meta）。
+- **删除**：无。
+- **为什么必须新增**：这是一份完整的培训内容（ML/TF/PF 区分 + BVI 法规 + 红旗 + ECDD + PEP + 升级 + 制裁泄密），与现有 11 门选修课主题均不重复，且属「董事履职」高频场景，须独立成课而非塞进已有课程。
+
+**内容核查结论（对照 BVI FSC / FATF / 公开处罚记录）**：
+1. BVI 于 **2025-06** 列入 FATF 灰名单（笔记未注明时间，已精确化）。
+2. Vistra Trust (BVI) 因 ECDD（s.20）+ CDD 更新（s.21）违规被罚 **$57,500**；同集团 Vistra (BVI) 另罚 **$219,000**（笔记金额已核实）。
+3. BVI 法规名精确为 **AML/CFT Code of Practice**（「反洗钱与反恐怖融资业务守则」），非笔记中的泛称。
+4. 制裁/泄密（tipping-off）责任、ECDD 三要素、PEP 定义等与 BVI 现行框架一致。
+
+**交付内容**：E12 课程数据（7 模块覆盖 ML/TF/PF 区分、BVI 法规背景、红旗信号、ECDD 三要素+持续监控、PEP+复杂结构、升级机制+董事职责、制裁泄密+案例教训）；4 道 quiz；完整 checklist/commonMistakes/documentsToCheck/escalationTriggers；meta 标注 sourceBasis（KPMG 培训 + BVI FSC/FIA/FATF）与 timeSensitive（FATF 灰名单状态）。
+
+**校验**：tsc 通过；eslint 通过；check-glossary 通过（0 断链）；check-lesson-numbers 通过；dev 渲染验证——`/courses/e12-high-risk-onboarding` 与课程列表页均 200，标题/模块/案例/术语正确输出。
+
+---
+
 > 用法：Copilot / Lu 提出的**非本次交付范围**的增量需求登记在此，避免口头需求丢失。
 > 每条注明：来源、目标、验收口径、涉及文件。排期时再决定归入哪个版本。
 
