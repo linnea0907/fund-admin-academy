@@ -18,7 +18,7 @@ export const orderedLessons: Lesson[] = [...lessons, ...camsLessons].sort((a, b)
   a.id.localeCompare(b.id, undefined, { numeric: true })
 );
 
-/** 选修课序列（E01..E12，数据顺序即 id 顺序） */
+/** 选修课序列（E01..E13，数据顺序即 id 顺序） */
 export const electiveLessonsOrdered: Lesson[] = [...electiveLessons];
 
 /** 全部课程（必修在前 + 选修在后），搜索等全量场景使用 */

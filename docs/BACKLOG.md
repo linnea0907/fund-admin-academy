@@ -1,5 +1,29 @@
 # Fund Admin Academy · Backlog（待排期需求池）
 
+## V1.21.9 已交付（来源：KPMG BVI 董事会风险治理培训材料 → 选修课 E13）
+
+> 登记时间：2026-12-07
+
+**目标**：将 `董事会风险治理与新兴风险-易读版概括.html`（KPMG BVI《Director Training in Risk Governance and Emerging Risks》培训材料易读版）提炼为新增选修课 **E13「董事会风险治理与新兴风险」**，并对材料做正确性核查。
+
+**新增了什么 / 删除了什么 / 为什么不能只删除而必须新增**：
+- **新增**：`src/data/electives-c.ts` 末尾 E13 数据（id `E13`、slug `e13-board-risk-governance`，8 模块 + 4 道 quiz + mindmap/checklist/risks/commonMistakes/documentsToCheck/escalationTriggers/meta）。
+- **删除**：无。
+- **为什么必须新增**：E12 讲「董事开户决策」（onboarding 场景），E13 讲「董事会风险治理」（Board 五大责任、有效监督、风险文化、报告清单）——两者同源 KPMG BVI 董事培训但主题互补、不重复，属「董事专题」系列第二课。
+
+**内容核查结论（对照 BVI FSC 官方检查报告 / AMLTFCOP / FSC 季度通讯）**：
+1. 「90% 以上机构做了 IRA」——核实为 FSC 2024 检查报告原文「The significant majority (90%) of licensees reviewed conducted an institutional risk assessment」，且官方同时指出部分存在风险因素考量不当的缺陷（做了 ≠ 合格），已按原文精确表述。
+2. 五大责任、四项常见缺陷（EDD / Ongoing Monitoring / IRA 质量 / UBO 核查）与 FSC 官方 2024 检查报告逐项吻合。
+3. BVI 法规名精确为 **Anti-Money Laundering and Terrorist Financing Code of Practice, 2008（AMLTFCOP）**，PF 已与 ML/TF 并列（AML/CFT/CPF）。
+4. 「有效监督三要素 + 不能仅记录 Noted」与 FSC Q3 2026 通讯「board sign-off reflects genuine oversight rather than a box-ticking exercise」一致。
+5. 虚拟资产条补充：BVI VASP 数量近年快速增长，FSC 已将其列入高风险重点检查对象（Q3 2026 通讯）。
+
+**交付内容**：E13 课程数据（8 模块覆盖最终责任、五大责任、FSC 常见缺陷、有效监督、新兴风险、风险文化、AML 报告清单、三点启示）；4 道 quiz；完整 checklist/commonMistakes/documentsToCheck/escalationTriggers；meta 标注 sourceBasis（KPMG BVI 培训 + BVI FSC/FIA/FATF）与 timeSensitive（FATF 灰名单、FSC 检查口径、VASP 数量、IRA 年度审查）。
+
+**校验**：tsc 通过；eslint 通过；check-glossary 通过（0 断链，课程可引用 20→21）；check-lesson-numbers 通过；dev 渲染验证——`/courses/e13-board-risk-governance` 与课程列表页均 200，标题/模块/quiz/术语正确输出。
+
+---
+
 ## V1.21.8 已交付（来源：BVI 董事高风险开户决策培训笔记 → 选修课 E12）
 
 > 登记时间：2026-11-23

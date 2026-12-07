@@ -723,4 +723,303 @@ export const electivesC: Lesson[] = [
       escalationTriggers: ["制裁命中", "PEP 关联", "负面媒体", "复杂结构不可穿透"],
     },
   },
+  {
+    id: "E13",
+    slug: "e13-board-risk-governance",
+    title: "董事会风险治理与新兴风险",
+    subtitle: "董事会对 AML/CFT 的最终责任：从批准、监督到有效质询与风险文化",
+    goal: [
+      "理解董事会对持牌机构 AML/CFT 的最终责任——不能把责任下放给管理层或 MLRO",
+      "掌握董事会在 AML 治理中的五大责任（政策审查 / IRA / 风险偏好 / 合规独立性 / 有效性监督）",
+      "识别 BVI FSC 检查中最常见的四类 AML 缺陷及其整改要点",
+      "理解「有效董事会监督」的三要素（充分信息 / Challenge / 决策留痕）与风险文化的强弱信号",
+      "掌握董事会应收到的最低 AML 报告清单，以及向董事会汇报的实操要领",
+    ],
+    modules: [
+      {
+        id: "m1",
+        title: "2.1 核心观点：董事会最终负责",
+        body: [
+          "监管机构对董事会角色的核心定位可概括为一句话：管理层负责执行（Management implements），董事会负责批准、监督和提出质疑（the Board approves, oversees and challenges）。",
+          "关键红线：董事会不能把 AML/CFT 责任完全下放给管理层或 MLRO。BVI 监管机构明确认定——董事会对持牌机构最终负责（ultimate responsibility rests with the board）。这意味着即使日常合规由 MLRO/合规官执行，董事会仍需理解风险、批准关键文件并保留监督证据。",
+        ],
+        points: [
+          "管理层执行，董事会批准、监督、质疑",
+          "董事会不能把 AML/CFT 责任下放，须最终负责",
+          "MLRO/合规官执行日常，董事会仍须理解风险并留痕",
+        ],
+      },
+      {
+        id: "m2",
+        title: "2.2 董事会在 AML 治理中的五大责任",
+        body: [
+          "责任一——批准并定期审查政策与控制措施：AML/CFT 政策、制裁合规框架、PF（扩散融资）控制措施、内部流程与监控机制，并确保与业务规模和风险水平相匹配。",
+          "责任二——批准 Institutional Risk Assessment（IRA，机构风险评估）：审阅并批准 IRA，业务模式或风险重大变化时更新，客户/产品/服务/地域/交付渠道风险须充分纳入。",
+          "责任三——确定 Risk Appetite（风险偏好）与 Risk Tolerance（风险容忍度）：明确哪些风险可接受、哪些不可接受，设定触发升级汇报的阈值，不能只是形式上的风险声明。",
+          "责任四——确保合规职能独立、专业、资源充足：Authority（权威）、Independence（独立性）、Access（信息获取权）、Expertise（专业能力）、Resources（资源支持）。",
+          "责任五——监督控制措施是否真正有效：不看制度「有没有」，而看是否被执行、是否有效、缺陷是否整改；董事会必须收到足够的管理信息（MI）以作出判断。",
+        ],
+        points: [
+          "批准并审查政策与控制（AML/CFT、制裁、PF、内部流程）",
+          "批准 IRA，重大变化时更新，五类风险充分纳入",
+          "确定风险偏好与容忍度，设定升级阈值",
+          "合规职能：权威 / 独立 / 信息权 / 专业 / 资源",
+          "监督有效性：看执行与整改，而非只看制度有无",
+        ],
+      },
+      {
+        id: "m3",
+        title: "2.3 FSC 检查中最常见的 AML 缺陷",
+        body: [
+          "① EDD 不足：高风险客户 SOW/SOF 验证不充分，高风险 UBO 额外审查不到位。",
+          "② Ongoing Monitoring 薄弱：只关注证件是否过期，Trigger Events 发生后未及时 Review，制裁筛查存在漏洞。",
+          "③ IRA 存在质量问题：未考虑交付渠道风险、未反映客户实际风险。FSC 官方 2024 检查报告指出——「绝大多数（90%）被检查机构都做了 IRA，但在某些情况下存在风险因素考量不当的缺陷」，即做了 IRA 不等于质量合格。",
+          "④ Beneficial Ownership 核查不足：对底层 UBO 验证不充分，依赖第三方时监督不足。",
+        ],
+        points: [
+          "EDD 不足：SOW/SOF 与高风险 UBO 审查不到位",
+          "Ongoing Monitoring 薄弱：忽略 Trigger Events、筛查漏洞",
+          "IRA 质量问题：90% 机构做了 IRA，但质量不一定合格",
+          "UBO 核查不足：底层验证不充分、依赖第三方监督不足",
+        ],
+      },
+      {
+        id: "m4",
+        title: "2.4 什么是「有效董事会监督」",
+        body: [
+          "有效监督必须体现在董事会记录中，并且能够被证明。监管已从「有没有 AML 制度」转向「董事会是否真正理解风险、提出质疑并持续监督整改」——FSC 在 2026 年通讯中明确要求 board sign-off 须体现「真正的监督，而非走过场（box-ticking）」。",
+          "三要素：①收到充分信息——Compliance Report、风险评估、异常事项、整改进展；②提出 Challenge——会议记录中应体现提问、追问、质疑管理层假设；③作出决策——批准 IRA、批准风险容忍度、批准整改措施、持续跟踪整改。不能仅记录「Noted」而无后续行动。",
+        ],
+        points: [
+          "有效监督须体现在记录中且能被证明",
+          "①充分信息 ②Challenge（提问/追问/质疑）③决策留痕",
+          "不能仅记录「Noted」而无后续行动",
+        ],
+      },
+      {
+        id: "m5",
+        title: "2.5 董事会需重点关注的新兴风险",
+        body: [
+          "① 隐藏控制人（Beneficial Ownership Concealment）：多层架构、Nominee 安排、Trust 结构——董事会应关注 UBO 是否真正完成验证、控制权是否可识别。",
+          "② 制裁规避（Sanctions Evasion）：俄罗斯相关结构、伊朗相关制裁、名单更新后的快速响应——董事会应要求定期筛查、制裁命中情况汇报、冻结资产情况报告。",
+          "③ 虚拟资产（Virtual Assets）：Crypto、Unhosted Wallet、跨境转移资金——董事会应明确是否接受虚拟资产、钱包控制措施、新产品上线前风险评估（BVI VASP 数量近年快速增长，FSC 已将其列入高风险重点检查对象）。",
+          "④ 网络犯罪与欺诈（Cyber Crime & Fraud）：网络攻击、邮件诈骗、身份冒用、假指令——董事会应关注指令核实程序、Callback 机制、员工培训。",
+        ],
+        points: [
+          "隐藏控制人：多层架构 / Nominee / Trust",
+          "制裁规避：俄罗斯、伊朗相关结构，名单更新快速响应",
+          "虚拟资产：VASP 快速增长，FSC 重点检查",
+          "网络犯罪：指令核实、Callback、员工培训",
+        ],
+      },
+      {
+        id: "m6",
+        title: "2.6 风险文化（Risk Culture）是监管重点",
+        body: [
+          "员工会按照领导实际奖励和容忍的行为工作，而不是按政策手册工作——因此风险文化（而非制度文本）是监管检查的深层重点。",
+          "弱风险文化的信号：问题不上报、商业压力压倒合规要求、董事会不质疑、持续豁免违规事项、MLRO 被边缘化、审计问题反复出现。",
+          "强风险文化的特征：合规优先于收入、MLRO 有发言权、违规后有明确后果、问题及时升级、整改有跟踪机制。",
+        ],
+        points: [
+          "员工按领导实际奖励/容忍的行为工作，非按手册",
+          "弱信号：不上报、商业压合规、董事会不质疑、MLRO 边缘化",
+          "强特征：合规优先、MLRO 有发言权、后果明确、及时升级",
+        ],
+      },
+      {
+        id: "m7",
+        title: "2.7 董事会应收到哪些 AML 报告",
+        body: [
+          "最低报告清单（9 项）：High-Risk Customers（高风险客户数量及地域分布）、EDD（完成情况及缺口）、SAR（内部上报与 SAR 趋势）、Sanctions（Alerts、True Matches）、Policy Breaches（政策违规及整改）、Training（培训完成率）、Audit Findings（审计整改情况）、Regulatory Issues（FSC / FIA 事项）、Emerging Risks（新兴风险指标）。",
+          "向董事会汇报的实操要领：不能只听报告，更要解释风险变化在哪里、是否超出 Risk Appetite、需要董事会做什么决定；会议纪要须体现董事提问与 MLRO 回复；Emerging Risk 应成为每次 AML Board Report 的固定议题。",
+        ],
+        points: [
+          "9 项报告：高风险客户 / EDD / SAR / 制裁 / 违规 / 培训 / 审计 / 监管 / 新兴风险",
+          "汇报要解释风险变化、是否超风险偏好、需董事会做的决定",
+          "Emerging Risk 应成为固定议题",
+        ],
+      },
+      {
+        id: "m8",
+        title: "2.8 对 AMLCO / MLRO 的三点启示",
+        body: [
+          "① 董事会不能只听报告：AML Report 不仅要报数字，更要解释风险变化、是否超出 Risk Appetite、需要董事会做什么决定。",
+          "② 董事会记录必须体现 Challenge：会议纪要不能只是「The report was noted」，应体现董事提问了什么、MLRO 怎么回复、是否要求后续行动。",
+          "③ Emerging Risk 必须成为固定议题：建议每次 AML Board Report 增加单独栏目，按「Regulatory Updates → Sanctions Developments → Emerging Risks → Impact Assessment → Recommended Actions」的结构呈现。",
+          "一句话总结：监管检查的重点，已经从「有没有 AML 制度」，转向「董事会是否真正理解风险、提出质疑并持续监督整改」；向董事会汇报的重心，应从「报告事实」升级到「帮助董事会作出风险决策，并留下有效监督证据」。",
+        ],
+        points: [
+          "汇报要解释风险变化与所需决策，而非只报数字",
+          "纪要须体现 Challenge：董事提问 + MLRO 回复 + 后续行动",
+          "Emerging Risk 固定议题：Regulatory→Sanctions→Emerging→Impact→Actions",
+          "从「报告事实」升级到「帮董事会做风险决策 + 留证据」",
+        ],
+      },
+    ],
+    risks: [
+      {
+        title: "董事会「甩手」给 MLRO",
+        detail: "把 AML/CFT 责任完全下放，是监管最关注的问题——董事会须最终负责并保留监督证据。",
+      },
+      {
+        title: "IRA 做了但质量不达标",
+        detail: "FSC 检查发现 90% 机构做了 IRA，但交付渠道、客户实际风险等考量不足，形式合规不等于实质有效。",
+      },
+      {
+        title: "会议纪要只记「Noted」",
+        detail: "无提问、无决策、无后续行动，监管认定为走过场（box-ticking），不构成有效监督。",
+      },
+      {
+        title: "弱风险文化未被识别",
+        detail: "商业压力压倒合规、MLRO 被边缘化、问题不上报，最终导致系统性合规失效。",
+      },
+    ],
+    mindmap: {
+      label: "董事会风险治理",
+      note: "最终责任 × 五大责任 × 有效监督 × 风险文化",
+      children: [
+        {
+          label: "最终责任",
+          children: [{ label: "批准" }, { label: "监督" }, { label: "质疑" }, { label: "不可下放" }],
+        },
+        {
+          label: "五大责任",
+          children: [
+            { label: "政策审查" },
+            { label: "批准 IRA" },
+            { label: "风险偏好" },
+            { label: "合规独立性" },
+            { label: "有效性监督" },
+          ],
+        },
+        {
+          label: "有效监督",
+          children: [{ label: "充分信息" }, { label: "Challenge" }, { label: "决策留痕" }],
+        },
+        {
+          label: "新兴风险",
+          children: [{ label: "隐藏控制人" }, { label: "制裁规避" }, { label: "虚拟资产" }, { label: "网络犯罪" }],
+        },
+        {
+          label: "风险文化",
+          children: [{ label: "弱信号" }, { label: "强特征" }],
+        },
+      ],
+    },
+    quiz: [
+      {
+        id: "q1",
+        question: "关于董事会在 AML/CFT 中的角色，监管的核心定位是？",
+        options: [
+          "董事会可将责任完全下放给 MLRO",
+          "管理层执行，董事会批准、监督和质疑，并对持牌机构最终负责",
+          "董事会只需批准 AML 政策，无需理解风险",
+          "合规官对机构最终负责",
+        ],
+        answer: 1,
+        explanation: "管理层执行、董事会批准/监督/质疑；董事会不能把 AML/CFT 责任下放，须最终负责。",
+      },
+      {
+        id: "q2",
+        question: "FSC 2024 检查报告中关于 IRA 的结论是？",
+        options: [
+          "几乎没有机构做 IRA",
+          "90% 机构做了 IRA，但部分存在风险因素考量不当的缺陷",
+          "所有机构 IRA 质量都合格",
+          "IRA 不要求董事会批准",
+        ],
+        answer: 1,
+        explanation: "官方报告原话「The significant majority (90%) of licensees reviewed conducted an IRA」，但同时指出部分存在缺陷——做了不等于合格。",
+      },
+      {
+        id: "q3",
+        question: "以下哪项体现了「有效董事会监督」？",
+        options: [
+          "会议纪要仅记录「The report was noted」",
+          "董事会收到充分信息、提出 Challenge 并留下决策与后续行动记录",
+          "只看制度文件是否齐全",
+          "完全信任 MLRO 的判断，不追问",
+        ],
+        answer: 1,
+        explanation: "有效监督 = 充分信息 + Challenge（提问/追问/质疑）+ 决策留痕；仅记录「Noted」是走过场。",
+      },
+      {
+        id: "q4",
+        question: "以下哪项是「弱风险文化」的信号？",
+        options: [
+          "合规优先于收入",
+          "MLRO 有发言权",
+          "商业压力压倒合规要求、问题不上报",
+          "整改有跟踪机制",
+        ],
+        answer: 2,
+        explanation: "弱信号包括问题不上报、商业压合规、董事会不质疑、MLRO 边缘化、审计问题反复出现。",
+      },
+    ],
+    minutes: 16,
+    checklist: [
+      "确认董事会已批准 AML/CFT 政策、制裁框架与 PF 控制措施",
+      "确认 IRA 经董事会批准，且纳入客户/产品/服务/地域/交付渠道五类风险",
+      "明确并记录董事会的 Risk Appetite 与 Risk Tolerance 及升级阈值",
+      "核实合规职能具备权威、独立、信息权、专业与资源五要素",
+      "核查会议纪要不只是「Noted」，而是记录了 Challenge 与后续行动",
+      "确保董事会收到 9 项最低 AML 报告，且 Emerging Risk 为固定议题",
+    ],
+    commonMistakes: [
+      {
+        title: "把「做了 IRA」当合规",
+        detail: "FSC 检查发现 90% 机构做了 IRA 但质量不一，未考虑交付渠道、客户实际风险是常见缺陷。",
+      },
+      {
+        title: "会议纪要只记「Noted」",
+        detail: "无提问、无决策、无后续行动，监管认定为 box-ticking，不构成有效监督。",
+      },
+      {
+        title: "董事会「甩手」给 MLRO",
+        detail: "把 AML/CFT 责任下放，违背「董事会最终负责」的监管原则。",
+      },
+      {
+        title: "忽略风险文化",
+        detail: "只盯制度文本，不关注商业压力是否压倒合规、MLRO 是否被边缘化。",
+      },
+    ],
+    documentsToCheck: [
+      "董事会批准的 AML/CFT 政策与制裁合规框架",
+      "经董事会签署的 Institutional Risk Assessment（IRA）",
+      "Risk Appetite / Risk Tolerance 声明及升级阈值",
+      "董事会会议纪要（体现 Challenge 与后续行动）",
+      "BVI AML/CFT Code of Practice（AMLTFCOP，2008 及其修订）",
+      "FSC 2024 Compliance Inspection Findings 报告",
+    ],
+    escalationTriggers: [
+      "IRA 未纳入关键风险因素或长期未更新时",
+      "会议纪要仅记录「Noted」、无 Challenge 或后续行动时",
+      "商业压力压倒合规要求、MLRO 被边缘化等弱风险文化信号出现时",
+      "新兴风险（虚拟资产、制裁规避、网络犯罪）触及机构业务时",
+    ],
+    meta: {
+      sourceBasis: "KPMG BVI《Director Training in Risk Governance and Emerging Risks》培训材料易读版概括 + BVI FSC / FIA / FATF 官方资料核查整理",
+      contentVersion: "1.0",
+      reviewedAt: "2026-12-07",
+      timeSensitive: [
+        "BVI FATF 灰名单状态（2025-06 列入，是否摘灰按 FATF 最新公告）",
+        "FSC 检查缺陷口径以最新一期 Compliance Inspection Findings 为准",
+        "VASP 数量与 FSC 重点检查对象以 BVI FSC 季度通讯为准",
+        "IRA 须董事会/高管批准并至少每年审查（或重大变化时）更新",
+      ],
+      documentsToCheck: [
+        "BVI AML/CFT 业务守则（AMLTFCOP 2008 及其修订）",
+        "BVI AML 条例 2008",
+        "FSC Institutional Risk Assessment 指引（2024-12）",
+        "FSC 2024 Compliance Inspection Findings",
+        "FSC 季度通讯（如 Q3 2026）",
+      ],
+      escalationTriggers: [
+        "IRA 关键风险缺失或长期未更新",
+        "会议纪要仅「Noted」无后续行动",
+        "弱风险文化信号（商业压合规、MLRO 边缘化）",
+        "新兴风险触及机构业务",
+      ],
+    },
+  },
 ];
